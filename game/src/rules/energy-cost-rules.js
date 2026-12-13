@@ -1,29 +1,26 @@
-export function energyCost(s,card,lane){
-  const printed=Math.max(0,card.cost)
-  if(card.id===3||card.flare||s.freeLane===lane){
+export function energyCost(s,c,ln){
+  const pr=Math.max(0,c.cost)
+  if(c.id===3||c.flare||s.freeLane===ln){
     return {
-      printed,cost:0,free:true,signal:null,
-      reduction:printed,consumeLane:s.freeLane===lane,
+      printed:pr,cost:0,free:true,signal:null,
+      reduction:pr,consumeLane:s.freeLane===ln,
     }
   }
-  const overload=s.overload&&card.type==='DMG'?1:0
-  const temporary=Math.max(0,s.discount||0)
-  const surcharge=s.status?.Static||0
-  let cost=Math.max(0,printed+surcharge-overload-temporary)
-  const signal=s.signals.find(item=>
-    item.lane===lane&&(item.discount||item.hook==='discount')&&!s.usedSignals.includes(item.id))
-  const use=cost>0&&signal
-  if(use)cost=Math.max(0,cost-(signal.discount||1))
+  const ov=s.overload&&c.type==='DMG'?1:0,tmp=Math.max(0,s.discount||0),sur=s.status?.Static||0
+  let cost=Math.max(0,pr+sur-ov-tmp)
+  const sig=s.signals.find(x=>x.lane===ln&&(x.discount||x.hook==='discount')&&!s.usedSignals.includes(x.id))
+  const use=cost>0&&sig
+  if(use)cost=Math.max(0,cost-(sig.discount||1))
   return {
-    printed,cost,free:cost===0,
-    signal:use?signal.id:null,
-    reduction:printed+surcharge-cost,
-    consumeLane:false,overload,temporary,
+    printed:pr,cost,free:cost===0,
+    signal:use?sig.id:null,
+    reduction:pr+sur-cost,
+    consumeLane:false,overload:ov,temporary:tmp,
   }
 }
-export function consumeCost(s,quote){
-  if(quote.consumeLane)s.freeLane=null
-  if(quote.signal!==null)s.usedSignals.push(quote.signal)
-  if(quote.overload)s.overload=false
-  if(quote.temporary)s.discount=0
+export function consumeCost(s,q){
+  if(q.consumeLane)s.freeLane=null
+  if(q.signal!==null)s.usedSignals.push(q.signal)
+  if(q.overload)s.overload=false
+  if(q.temporary)s.discount=0
 }

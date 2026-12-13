@@ -1,31 +1,30 @@
-export function mineAt(foe,offset=0){
-  const action=moveAt(foe,offset)
-  if(action.move!=='mine')return null
-  const lane=targetLane(foe,action)
-  return {kind:'MINES',lane,threat:'MINES '+rails[lane]}
+export function mineAt(f,off=0){
+  const a=moveAt(f,off)
+  if(a.move!=='mine')return null
+  const ln=targetLane(f,a)
+  return {kind:'MINES',lane:ln,threat:'MINES '+rails[ln]}
 }
 import {moveAt} from './ai-phase-shift-rules.js'
 import {targetLane,rails,isClosed} from './ai-track-lock-planner.js'
-function activeSources(state,lane){
-  const sources=[]
-  for(const foe of state.foes){
-    if(!foe.hp||foe.stun)continue
-    const mine=mineAt(foe)
-    if(mine&&mine.lane===lane)sources.push(foe.id)
+function activeSources(s,ln){
+  const sr=[]
+  for(const f of s.foes){
+    if(!f.hp||f.stun)continue
+    const m=mineAt(f)
+    if(m&&m.lane===ln)sr.push(f.id)
   }
-  return sources
+  return sr
 }
-const contactDamage=4
-export function exposure(state,lane,resistance=0){
-  const sources=activeSources(state,lane),closed=isClosed(state,lane)
-  const raw=sources.length?contactDamage:0
-  const prevented=Math.min(raw,Math.max(0,resistance))
+const hitDmg=4
+export function exposure(s,ln,res=0){
+  const sr=activeSources(s,ln),cl=isClosed(s,ln),raw=sr.length?hitDmg:0
+  const pv=Math.min(raw,Math.max(0,res))
   return {
-    closed,sources,prevented,mine:raw-prevented,
-    error:closed?'Track jammed this turn':'',
+    closed:cl,sources:sr,prevented:pv,
+    mine:raw-pv,error:cl?'Track jammed this turn':'',
   }
 }
-export function warning(hazard){
-  if(!hazard.sources.length)return ''
-  return hazard.mine?'  /  MINE −'+hazard.mine:'  /  DEFUSED'
+export function warning(h){
+  if(!h.sources.length)return ''
+  return h.mine?' / MINE −'+h.mine:' / DEFUSED'
 }

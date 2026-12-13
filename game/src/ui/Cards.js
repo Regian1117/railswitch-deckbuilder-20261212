@@ -1,22 +1,23 @@
-const B=box,D=disk,L=label,P=poly
-export function card(c,x,y,scale=1,angle=0,value=c.value,selected=false,tag=''){
-  const color=colors[c.lane]
+export function card(c,x,y,scale=1,angle=0,value=c.value,selected=false,tag='',big=false){
+  const col=colors[c.lane]
   at(x,y,scale,angle,()=>{
-    if(selected){g.shadowColor=color;g.shadowBlur=22}
-    B(-71,-84,142,172,ink,selected?color:'#050916',10,4);g.shadowBlur=0
+    if(selected){g.shadowColor=col;g.shadowBlur=22}
+    B(-71,-84,142,172,ink,selected?col:'#050916',10,4);g.shadowBlur=0
     B(-68,-81,136,163,grad(-80,160,'#fff8de','#fffaec','#eddbaf'),brass,8)
-    B(-65,-78,130,31,color,ink,5,2);B(-64,-59,128,11,color,'',0)
-    L(c.name,15,-62,15,ink,98);D(-51,-64,19,ink,brass,2);L(c.cost,-51,-62,41,white,31)
-    const panel=c.type==='DRAW'?['#ae8759','#344154']:[['#27c49f','#096659'],['#ffce4a','#d66a15'],['#7964ed','#2738a1']][c.lane]
-    B(-63,-43,126,48,grad(-43,48,...panel),ink,4,1.5)
+    B(-65,-78,130,31,col,ink,5,2);B(-64,-59,128,11,col,'',0)
+    L(c.name,-23,-62,big?18:15,ink,85,'left')
+    D(-52,-64,17,ink,brass,2);L(c.cost,-52,-63,32,white,26)
+    const p=c.type==='DRAW'?['#ae8759','#344154']:[['#27c49f','#096659'],['#ffce4a','#d66a15'],['#7964ed','#2738a1']][c.lane]
+    B(-63,-43,126,48,grad(-43,48,...p),ink,4,1.5)
     for(const d of [-1,1])for(let j=0;j<3;j++)P([d*32,-19,d*59,-37+j*16,d*59,-30+j*16],'#fff6ce45','')
-    emblem(c);L(value,-34,27,42,ink,49);L(c.type,29,22,17,ink,59)
-    L(c.ignite?'Overdrive':c.trait||(c.lane===0?'+4 on Left':'Chain'),29,38,12,'#644429',61)
-    B(-64,51,128,27,ink,'',4);L(c.type==='DRAW'?'ANY TRACK':tag||(c.lane===0?'LEFT → DEPOT':c.lane===2?'RIGHT → FORGE':'MAINLINE ×2'),0,65,13,color,116)
+    emblem(c);L(value,-34,27,big?48:42,ink,49);L(c.type,29,21,big?20:17,ink,59)
+    L(c.ignite?'Overdrive':c.trait||(c.lane===0?'+4 on Left':'Chain'),29,39,big?14:12,'#644429',61)
+    B(-64,51,128,27,'#070d1c',big?col:'',4,big?1.5:0)
+    L(c.type==='DRAW'?'ANY TRACK':tag||(c.lane===0?'LEFT → DEPOT':c.lane===2?'RIGHT → FORGE':'MAINLINE ×2'),0,65,big?16:13,col,116)
   })
 }
 import {box,disk,g,label,grad,at,poly,ink,white,gold,colors} from './Ink.js'
-const brass='#d6a14d'
+const B=box,D=disk,L=label,P=poly,brass='#d6a14d'
 function emblem(c){
   at(0,-19,.79,0,()=>{
     const col=colors[c.lane]

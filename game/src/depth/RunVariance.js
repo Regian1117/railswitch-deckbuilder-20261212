@@ -19,7 +19,7 @@ import * as flow from '../flow/flow-registry.js'
 export {catalog,station,forge}
 export const numerals=['I','II','III','IV','V','VI'],miles=catalog().miles,deal=rules.cycleDraw
 export function random(s,n){s.rng=(Math.imul(1664525,s.rng)+1013904223)>>>0;return Math.floor(s.rng/4294967296*n)}
-function shuffle(s,list){const pool=list.slice(),r=[];while(pool.length)r.push(...pool.splice(random(s,pool.length),1));return r}
+function shuf(s,ls){const p=ls.slice(),r=[];while(p.length)r.push(...p.splice(random(s,p.length),1));return r}
 export function startTurn(s){
   return rules.beginTurn(s,{resetCombo,beginHistory,deal,energyBudget:rules.energyBudget,movePhase:flow.movePhase})
 }
@@ -29,7 +29,7 @@ export function battle(s,kind='BATTLE'){
     workshop:false,draw:flow.shuffleDeck(s.deck,s.seed,s.mile),discard:[],hex:false,turn:1})
   flow.openCombat(s);startTurn(s);if(!s.hp)clear(s)
 }
-export function advance(s,lane){return flow.visit(s,lane,{station,stationSignals,battle,canTravel,shuffle,...draftPools(s)})}
+export function advance(s,ln){return flow.visit(s,ln,{station,stationSignals,battle,canTravel,shuffle:shuf,...draftPools(s)})}
 export function choose(s,i){return flow.selectOffer(s,i,random)}
 export function clear(s){return flow.progressRun(s,reward)}
 function reward(s){

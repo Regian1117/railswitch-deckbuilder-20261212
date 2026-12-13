@@ -1,43 +1,35 @@
 export function resolveEnemies(s,rules){
-  const strikes=[]
-  let pendingVulnerability=false
-  for(const [index,foe] of s.foes.entries()){
-    const action=rules.intent(foe,0,rules.hazardIntent)
-    const id=foe.id
-    if(!foe.hp||!s.hp){
-      strikes.push({id,index,negated:true,badge:'NEGATED',hit:action.hit,blocked:0,taken:0})
-      continue
-    }
-    const damage=incomingDamage(s,action.hit)
-    const result=resolveHits(s,damage,action.count||1)
-    injectJam(s,action.jam)
-    if(action.sunder)changeStacks(s,'Static',action.sunder)
-    foe.guard=action.guard||0
-    if(action.hex){
-      s.hex=true
-      if(foe.boss)changeStacks(s,'Static',2)
-    }
-    rules.enforceHazard(s,action)
-    if(action.kind==='JAMS'||action.kind==='LOCKS')changeStacks(s,'Lock',2)
-    if(action.kind==='MINES'&&foe.boss)pendingVulnerability=true
-    foe.stun=false;foe.step++
-    strikes.push({id,index,...result,badge:action.label,negated:false})
+  const st=[]
+  let pend=false
+  for(const [idx,f] of s.foes.entries()){
+    const a=rules.intent(f,0,rules.hazardIntent),id=f.id
+    if(!f.hp||!s.hp){st.push({id,index:idx,negated:true,badge:'NEGATED',hit:a.hit,blocked:0,taken:0});continue}
+    const dmg=incomingDamage(s,a.hit),res=resolveHits(s,dmg,a.count||1)
+    injectJam(s,a.jam);if(a.sunder)changeStacks(s,'Static',a.sunder)
+    f.guard=a.guard||0
+    if(a.hex){s.hex=true;if(f.boss)changeStacks(s,'Static',2)}
+    rules.enforceHazard(s,a)
+    if(a.kind==='JAMS'||a.kind==='LOCKS')changeStacks(s,'Lock',2)
+    if(a.kind==='MINES'&&f.boss)pend=true
+    f.stun=false
+    f.step++
+    st.push({id,index:idx,...res,badge:a.label,negated:false})
   }
-  if(pendingVulnerability)changeStacks(s,'Vulnerable',2)
-  return strikes
+  if(pend)changeStacks(s,'Vulnerable',2)
+  return st
 }
 import {incomingDamage} from '../rules/three-turn-intent-forecast.js'
 import {applyAttack} from '../rules/block-and-guard-rules.js'
 import {changeStacks} from '../rules/status-stack-engine.js'
 import {injectJam} from '../enemies/encounter-wave-director.js'
-function resolveHits(s,damage,count){
+function resolveHits(s,dmg,cnt){
   const hits=[]
-  let remaining=damage
-  while(count>0){
-    const amount=Math.ceil(remaining/count--)
-    hits.push(applyAttack(s,amount))
-    remaining-=amount
+  let rem=dmg
+  while(cnt>0){
+    const amt=Math.ceil(rem/cnt--)
+    hits.push(applyAttack(s,amt))
+    rem-=amt
   }
-  const sum=key=>hits.reduce((total,hit)=>total+hit[key],0)
-  return {...hits.at(-1),hits,hit:damage,taken:sum('taken'),blocked:sum('blocked'),shielded:sum('shielded')}
+  const sum=k=>hits.reduce((t,h)=>t+h[k],0)
+  return {...hits.at(-1),hits,hit:dmg,taken:sum('taken'),blocked:sum('blocked'),shielded:sum('shielded')}
 }

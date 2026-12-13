@@ -1,30 +1,29 @@
-export function evolve(card,profile){
-  const {track,effect}=profile,rank=card.rank||0,left=track===0,main=track===1
-  const armor=left?rank+(effect.armor||0):0,strike=main?rank+(effect.strike||0):0
-  const coins=track===2?rank+(effect.coins||0):0
-  const base=card.type==='BLOCK'?card.value:0,draw=card.type==='DRAW'?card.value:0,trait=card.trait
+export function evolve(c,pr){
+  const {track:tr,effect:ef}=pr,rk=c.rank||0,lf=tr===0,mn=tr===1
+  const ar=lf?rk+(ef.armor||0):0,sk=mn?rk+(ef.strike||0):0,cn=tr===2?rk+(ef.coins||0):0
+  const bs=c.type==='BLOCK'?c.value:0,dr=c.type==='DRAW'?c.value:0,t=c.trait
   return {
-    ...card,...effect,lane:track,armor,strike,coins,
-    block:base+armor+(left?4:0)+(trait==='+3 Block'?3:trait==='+4 Block'?4:0),
-    draw:draw+(effect.draw||0)+(drawTraits[trait]||0),
-    heal:trait==='Repair 2'?2:0,
-    proc:effect.proc||statuses[trait],
+    ...c,...ef,lane:tr,armor:ar,strike:sk,coins:cn,
+    block:bs+ar+(lf?4:0)+(t==='+3 Block'?3:t==='+4 Block'?4:0),
+    draw:dr+(ef.draw||0)+(drawTr[t]||0),
+    heal:t==='Repair 2'?2:0,
+    proc:ef.proc||statTr[t],
   }
 }
-const drawTraits={'Draw 1':1,'Draw 2':2}
-const statuses={Weak:'Weak',Derailed:'Vulnerable'}
-export function contextualize(form,state,route,combo,incoming){
-  const result={...form}
-  if(form.reflect)result.strike+=Math.min(incoming,form.reflect)
-  if(form.surge&&combo.overdrive)result.strike+=form.surge
-  if(form.velocity)result.strike+=form.velocity*Math.min(4,state.combo)
-  if(route.firstSide&&route.dest==='DEPOT')result.block+=form.depot||0
-  if(route.firstSide&&route.dest==='FORGE')result.coins+=form.forge||0
-  return result
+const drawTr={'Draw 1':1,'Draw 2':2}
+const statTr={Weak:'Weak',Derailed:'Vulnerable'}
+export function contextualize(fm,s,rt,cb,inc){
+  const res={...fm}
+  if(fm.reflect)res.strike+=Math.min(inc,fm.reflect)
+  if(fm.surge&&cb.overdrive)res.strike+=fm.surge
+  if(fm.velocity)res.strike+=fm.velocity*Math.min(4,s.combo)
+  if(rt.firstSide&&rt.dest==='DEPOT')res.block+=fm.depot||0
+  if(rt.firstSide&&rt.dest==='FORGE')res.coins+=fm.forge||0
+  return res
 }
-export function profiles(card){
-  return card.tracks.map((effect,track)=>({
-    id:card.id,track,effect,
-    armor:Number(track===0),strike:Number(track===1),coins:Number(track===2),
+export function profiles(c){
+  return c.tracks.map((ef,tr)=>({
+    id:c.id,track:tr,effect:ef,
+    armor:Number(tr===0),strike:Number(tr===1),coins:Number(tr===2),
   }))
 }

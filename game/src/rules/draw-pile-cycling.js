@@ -1,19 +1,17 @@
-export function cycleDraw(s,count){
-  if(!Number.isFinite(count)||count<0)throw new RangeError('Invalid draw count')
-  const drawn=[]
-  const limit=Math.min(10-s.hand.length,Math.max(0,Math.trunc(count)))
-  while(drawn.length<limit){
+export function cycleDraw(s,cnt){
+  if(!Number.isFinite(cnt)||cnt<0)throw new RangeError('Invalid draw count')
+  const dr=[],lim=Math.min(10-s.hand.length,Math.max(0,Math.trunc(cnt)))
+  while(dr.length<lim){
     if(!s.draw.length&&!refill(s))break
-    const card=s.draw.pop()
-    s.hand.push(card)
-    drawn.push(card)
-    if(card.onDraw){
-      s.drawTriggers.push({id:card.id,effect:card.onDraw})
-      if(card.onDraw==='surge')s.energy++
-      if(card.onDraw==='curse')s.hp=Math.max(0,s.hp-1)
+    const c=s.draw.pop()
+    s.hand.push(c);dr.push(c)
+    if(c.onDraw){
+      s.drawTriggers.push({id:c.id,effect:c.onDraw})
+      if(c.onDraw==='surge')s.energy++
+      if(c.onDraw==='curse')s.hp=Math.max(0,s.hp-1)
     }
   }
-  return drawn
+  return dr
 }
 import {shuffleDeck} from '../flow/shuffle-deck-seeded.js'
 export function nextCycle(s){

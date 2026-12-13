@@ -1,4 +1,3 @@
-const B=box,P=poly,D=disk
 export function yard(dawn=false){
   B(0,0,1024,640,dawn?grad(0,500,'#442944','#ffa750','#fff0aa','#451e26'):grad(70,310,'#111933','#304877','#8984ac','#293955','#182136'),'',0)
   const mx=dawn?512:375,my=dawn?145:157
@@ -23,13 +22,14 @@ export function yard(dawn=false){
   }
   B(0,277,1024,135,grad(277,130,'#435069','#242c46','#111627'),'',0)
   for(let i=0;i<3;i++){
-    const center=512+(i-1)*347,col=colors[i]
+    const ctr=512+(i-1)*347,col=colors[i]
     for(let k=0;k<8;k++){
-      const t=(k/7)**1.65,x=512+(center-512)*t,y=277+128*t,b=14+150*t
+      const t=(k/7)**1.65,x=512+(ctr-512)*t,y=277+128*t,b=14+150*t
       P([x-b,y,x+b,y],'',ink,4+t*11);P([x-b,y-2,x+b,y-2],'','#645560',2+t*4)
     }
-    for(const d of [-1,1]){const a=512+d*8,b=center+132*d;P([a,277,b-10,410,b+10,410],'#879aaa',ink,3);P([a,277,b,410],'',col,3)}
-    glow(center,372,96,col+'59')
+    for(const d of [-1,1]){const a=512+d*8,b=ctr+132*d;P([a,277,b-10,410,b+10,410],'#879aaa',ink,3);P([a,277,b,410],'',col,3)}
+    glow(ctr,372,96,col+'59')
   }
 }
 import {box,poly,grad,ink,g,glow,colors,disk} from './Ink.js'
+const B=box,P=poly,D=disk

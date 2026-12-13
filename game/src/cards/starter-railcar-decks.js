@@ -1,35 +1,33 @@
 export function startingDeck(car,cards){
-  const index=new Map(cards.map(c=>[c.name,c])),deck=[]
-  for(const [name,copies] of car.starters){
-    const card=index.get(name)
-    if(!card||card.curse)throw new Error('Invalid starter '+name)
-    if(!Number.isInteger(copies)||copies<1)throw new RangeError('Invalid starter count')
-    for(let i=0;i<copies;i++)deck.push(card)
+  const idx=new Map(cards.map(c=>[c.name,c])),dk=[]
+  for(const [nm,cp] of car.starters){
+    const c=idx.get(nm)
+    if(!c||c.curse)throw new Error('Invalid starter '+nm)
+    if(!Number.isInteger(cp)||cp<1)throw new RangeError('Invalid starter count')
+    for(let i=0;i<cp;i++)dk.push(c)
   }
-  for(const sig of car.signatures){
-    const card=index.get(sig.name)
-    if(card?.chassis!==car.chassis)throw new Error('Missing signature '+sig.name)
-    deck.push(card)
+  for(const sg of car.signatures){
+    const c=idx.get(sg.name)
+    if(c?.chassis!==car.chassis)throw new Error('Missing signature '+sg.name)
+    dk.push(c)
   }
-  checkCoverage(deck)
-  return deck
+  checkCoverage(dk)
+  return dk
 }
-function checkCoverage(deck){
-  if(deck.length!==18)throw new Error('Expected 18 starting cards')
-  const cheap=deck.filter(c=>c.cost<=1)
-  for(const lane of [0,1,2]){
-    if(!cheap.some(c=>c.lane===lane))throw new Error('Missing cheap placement on track '+lane)
-  }
-  if(!cheap.some(c=>c.type==='DMG'))throw new Error('Missing opening attack')
-  if(!deck.some(c=>c.type==='BLOCK'))throw new Error('Missing defense')
+function checkCoverage(dk){
+  if(dk.length!==18)throw new Error('Expected 18 starting cards')
+  const ch=dk.filter(c=>c.cost<=1)
+  for(const ln of [0,1,2])if(!ch.some(c=>c.lane===ln))throw new Error('Missing cheap placement on track '+ln)
+  if(!ch.some(c=>c.type==='DMG'))throw new Error('Missing opening attack')
+  if(!dk.some(c=>c.type==='BLOCK'))throw new Error('Missing defense')
 }
 export function signatures(cars){
   const pool=[]
   for(const car of cars){
     const rails=new Set()
-    for(const card of car.signatures){
-      rails.add(card.lane)
-      pool.push({...card,chassis:car.chassis,family:'signature'})
+    for(const c of car.signatures){
+      rails.add(c.lane)
+      pool.push({...c,chassis:car.chassis,family:'signature'})
     }
     if(rails.size!==3)throw new Error('Incomplete signature set '+car.name)
   }

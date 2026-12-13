@@ -1,36 +1,31 @@
-export function wave(state,kind,random){
-  const {mile}=state,act=Math.ceil(mile/10),roll=n=>random(state,n)
+export function wave(s,kind,rnd){
+  const {mile}=s,act=Math.ceil(mile/10),rl=n=>rnd(s,n)
   if(kind==='BOSS'){
-    const pool=enemyRegistry.bosses.filter(u=>u.act===act)
-    return [spawn(pool[roll(pool.length)].id,mile)]
+    const p=enemyRegistry.bosses.filter(u=>u.act===act)
+    return [spawn(p[rl(p.length)].id,mile)]
   }
-  const elite=kind==='ELITE'
-  const ids=elite?elitePair(act,roll):patrol(act,mile,roll)
-  return ids.map((id,slot)=>spawn(id,mile,elite&&slot===0,roll(2)))
+  const el=kind==='ELITE',ids=el?elitePair(act,rl):patrol(act,mile,rl)
+  return ids.map((id,sl)=>spawn(id,mile,el&&sl===0,rl(2)))
 }
 import {enemyRegistry,spawn} from './enemies-registry.js'
 import {elitePair} from './elite-encounter-tables.js'
 import {cardRegistry} from '../cards/cards-registry.js'
-function patrol(act,mile,roll){
-  const pool=enemyRegistry.foes.filter(u=>u.act===act)
-  const lead=pool[roll(pool.length)]
-  if(mile<=6)return [lead.id]
-  const options=pool.filter(u=>compatible(lead,u))
-  return [lead.id,options[roll(options.length)].id]
+function patrol(act,mile,rl){
+  const p=enemyRegistry.foes.filter(u=>u.act===act),ld=p[rl(p.length)]
+  if(mile<=6)return [ld.id]
+  const opt=p.filter(u=>compat(ld,u))
+  return [ld.id,opt[rl(opt.length)].id]
 }
-function compatible(lead,escort){
-  if(lead.id===escort.id)return false
-  return lead.actions.every((a,step)=>{
-    const b=escort.actions[step]
-    return !disruptive(a)||!disruptive(b)
-  })
+function compat(a,b){
+  if(a.id===b.id)return false
+  return a.actions.every((x,st)=>!dis(x)||!dis(b.actions[st]))
 }
-function disruptive(action){
-  return action.move==='jam'||action.move==='hex'
+function dis(a){
+  return a.move==='jam'||a.move==='hex'
 }
-export function injectJam(state,jam){
+export function injectJam(s,jam){
   if(jam===undefined)return
-  const card=cardRegistry.jams[jam]
-  if(!card)throw new RangeError('Unknown rail jam')
-  state.discard.push(card)
+  const c=cardRegistry.jams[jam]
+  if(!c)throw new RangeError('Unknown rail jam')
+  s.discard.push(c)
 }

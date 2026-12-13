@@ -1,12 +1,10 @@
-export function guardGain(form,bonus,lane){
-  const siding=lane===0?4:0
-  const armor=lane===0?form.armor:0
-  const printed=Math.max(0,form.block-siding-armor)
+export function guardGain(fm,bn,ln){
+  const sd=ln===0?4:0,ar=ln===0?fm.armor:0,pr=Math.max(0,fm.block-sd-ar)
   return {
-    block:printed+siding+armor+bonus.block,
-    armor,siding,
-    barrier:form.barrier||0,
-    buffer:form.retainBlock||0,
+    block:pr+sd+ar+bn.block,
+    armor:ar,siding:sd,
+    barrier:fm.barrier||0,
+    buffer:fm.retainBlock||0,
   }
 }
 export function grantGuard(s,p){
@@ -15,28 +13,25 @@ export function grantGuard(s,p){
   s.retainBlock=Math.max(s.retainBlock,p.buffer)
 }
 export function absorbAttack(s,hit){
-  const damage=Math.max(0,hit)
-  const blocked=Math.min(s.block,damage)
-  const remainder=damage-blocked
-  const shielded=Math.min(s.barrier||0,remainder)
-  const taken=remainder-shielded
+  const dmg=Math.max(0,hit),blk=Math.min(s.block,dmg),rem=dmg-blk
+  const sh=Math.min(s.barrier||0,rem),tk=rem-sh
   return {
-    hit:damage,blocked,shielded,taken,
-    block:s.block-blocked,
-    barrier:(s.barrier||0)-shielded,
-    hp:Math.max(0,s.hp-taken),
+    hit:dmg,blocked:blk,shielded:sh,taken:tk,
+    block:s.block-blk,
+    barrier:(s.barrier||0)-sh,
+    hp:Math.max(0,s.hp-tk),
   }
 }
 export function applyAttack(s,hit){
-  const result=absorbAttack(s,hit)
-  s.block=result.block
-  s.barrier=result.barrier
-  s.hp=result.hp
-  return result
+  const res=absorbAttack(s,hit)
+  s.block=res.block
+  s.barrier=res.barrier
+  s.hp=res.hp
+  return res
 }
 export function retainGuard(s){
-  const retained=Math.min(s.block,s.retainBlock)
-  s.block=retained
+  const ret=Math.min(s.block,s.retainBlock)
+  s.block=ret
   s.barrier=0
-  return retained
+  return ret
 }

@@ -1,28 +1,31 @@
 export function scoreRun(s){
-  const entries=[
-    line('Bosses',s.bosses,750),
-    line('Switches',s.switches,60),
-    line('Overdrives',s.overdrives,35),
-  ]
-  const score=entries.reduce((sum,item)=>sum+item.points,0)
-  const win=s.screen==='victory'
-  const rank=grade(win,score)
-  const profile=buildProfile(s)
-  const variance=divergence(s.previousBuild,profile)
-  const nextRank=score<5000?5000:6400
-  const gap=Math.max(0,nextRank-score)
+  const ents=[ln('Bosses',s.bosses,750),ln('Switches',s.switches,60),ln('Overdrives',s.overdrives,35)]
+  const sc=ents.reduce((t,i)=>t+i.points,0),win=s.screen==='victory',rk=grade(win,sc)
+  const pf=buildProfile(s),vr=divergence(s.previousBuild,pf),nxt=sc<5000?5000:6400
   return {
-    score,gap,entries,rank,profile,variance,win,
-    act:Math.ceil(s.mile/10),derails:s.derails,
+    score:sc,
+    gap:Math.max(0,nxt-sc),
+    entries:ents,
+    rank:rk,
+    profile:pf,
+    variance:vr,
+    win,
+    act:Math.ceil(s.mile/10),
+    derails:s.derails,
   }
 }
 import {buildProfile,divergence} from './seeded-run-draw-variance.js'
-function line(label,count,rate){
-  return {label,count,rate,points:count*rate}
+function ln(lb,cnt,rt){
+  return {
+    label:lb,
+    count:cnt,
+    rate:rt,
+    points:cnt*rt,
+  }
 }
-function grade(win,points){
+function grade(win,pts){
   if(!win)return 'B'
-  if(points>=6400)return 'S'
-  if(points>=5000)return 'A'
+  if(pts>=6400)return 'S'
+  if(pts>=5000)return 'A'
   return 'B'
 }

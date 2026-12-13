@@ -1,30 +1,28 @@
-export function stacks(actor,name){
-  if(!Object.hasOwn(limits,name))throw new RangeError('Unknown status '+name)
-  return clamp(actor.status?.[name],limits[name])
+export function stacks(a,n){
+  if(!Object.hasOwn(limits,n))throw new RangeError('Unknown status '+n)
+  return clamp(a.status?.[n],limits[n])
 }
 const limits={Burn:99,Vulnerable:9,Static:3,Lock:3,Weak:9}
-function clamp(value,cap){
-  if(!Number.isFinite(value))return 0
-  return Math.max(0,Math.min(cap,Math.trunc(value)))
+function clamp(v,cap){
+  if(!Number.isFinite(v))return 0
+  return Math.max(0,Math.min(cap,Math.trunc(v)))
 }
-export function changeStacks(actor,name,delta){
-  const before=stacks(actor,name)
-  const after=clamp(before+delta,limits[name])
-  actor.status={...actor.status}
-  if(after)actor.status[name]=after
-  else delete actor.status[name]
-  return {name,before,after,delta:after-before}
+export function changeStacks(a,n,d){
+  const bf=stacks(a,n),af=clamp(bf+d,limits[n])
+  a.status={...a.status}
+  if(af)a.status[n]=af
+  else delete a.status[n]
+  return {name:n,before:bf,after:af,delta:af-bf}
 }
-export function procStatus(actor,form){
-  if(actor.hp<=0||!form.proc)return null
-  const duration=form.proc==='Burn'?3:2
-  return changeStacks(actor,form.proc,duration)
+export function procStatus(a,fm){
+  if(a.hp<=0||!fm.proc)return null
+  return changeStacks(a,fm.proc,fm.proc==='Burn'?3:2)
 }
-export function statusSummary(actor){
-  const labels=[]
-  for(const name of Object.keys(limits)){
-    const count=stacks(actor,name)
-    if(count)labels.push(name+' '+count)
+export function statusSummary(a){
+  const lbs=[]
+  for(const n of Object.keys(limits)){
+    const c=stacks(a,n)
+    if(c)lbs.push(n+' '+c)
   }
-  return labels.join(' · ')
+  return lbs.join(' · ')
 }

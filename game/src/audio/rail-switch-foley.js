@@ -2,17 +2,16 @@ export function chime(kind){
   if(!window.AudioContext)return
   ctx??=new window.AudioContext()
   if(ctx.state==='suspended')ctx.resume().catch(()=>{})
-  const start=ctx.currentTime,notes=scores[kind]||scores.click
-  for(const note of notes)voice(ctx,start,note)
+  const st=ctx.currentTime,ns=scores[kind]||scores.click
+  for(const nt of ns)voice(ctx,st,nt)
 }
-function voice(context,start,note){
-  const [hz,end,duration,volume,delay,type]=note
-  const osc=context.createOscillator(),gain=context.createGain(),t=start+delay
-  osc.type=type||'sine';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(end,t+duration)
-  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.004)
-  gain.gain.exponentialRampToValueAtTime(.0001,t+duration)
-  osc.connect(gain);gain.connect(context.destination);osc.start(t);osc.stop(t+duration+.01)
-  osc.onended=()=>{osc.disconnect();gain.disconnect()}
+function voice(c,st,nt){
+  const [hz,end,dur,vol,del,tp]=nt,osc=c.createOscillator(),gn=c.createGain(),t=st+del
+  osc.type=tp||'sine';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(end,t+dur)
+  gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+.004)
+  gn.gain.exponentialRampToValueAtTime(.0001,t+dur)
+  osc.connect(gn);gn.connect(c.destination);osc.start(t);osc.stop(t+dur+.01)
+  osc.onended=()=>{osc.disconnect();gn.disconnect()}
 }
 let ctx
 const scores={

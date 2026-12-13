@@ -1,33 +1,27 @@
 export function cardById(id){
-  const card=cards[id]
-  if(!card)throw new RangeError('Unknown card '+id)
-  return card
+  const c=cards[id]
+  if(!c)throw new RangeError('Unknown card '+id)
+  return c
 }
-
 export function cardForms(){
   return {cards,forms}
 }
-
-export function trackForm(card,lane){
-  const profile = card.tracks && forms[card.id * 3 + lane]
-  return evolve(card, profile || { track: lane, effect: {} })
+export function trackForm(c,ln){
+  const p=c.tracks&&forms[c.id*3+ln]
+  return evolve(c,p||{track:ln,effect:{}})
 }
-
-import { evolve } from './track-form-evolutions.js'
-import { cardRegistry } from './cards-registry.js'
-const { cards, forms } = cardRegistry
-
-export function forge(card,mode=1){
-  if(card.rank || card.curse)return card
-  const heavy = mode === 1
-  const gain = card.type === 'DRAW' ? 1 :
-    heavy ? (card.id === 7 ? 8 : 5) : 2
+import {evolve} from './track-form-evolutions.js'
+import {cardRegistry} from './cards-registry.js'
+const {cards,forms}=cardRegistry
+export function forge(c,mode=1){
+  if(c.rank||c.curse)return c
+  const hv=mode===1,gn=c.type==='DRAW'?1:hv?(c.id===7?8:5):2
   return {
-    ...card,
-    name: card.name + (heavy ? '+' : ' II'),
-    rank: mode,
-    ignite: !!card.ignite || (heavy && [5,7].includes(card.id)),
-    value: card.value + gain,
-    cost: Math.max(0, card.cost - (heavy ? 0 : 1)),
+    ...c,
+    name:c.name+(hv?'+':' II'),
+    rank:mode,
+    ignite:!!c.ignite||(hv&&[5,7].includes(c.id)),
+    value:c.value+gn,
+    cost:Math.max(0,c.cost-(hv?0:1)),
   }
 }

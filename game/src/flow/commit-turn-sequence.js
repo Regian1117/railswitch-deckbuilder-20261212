@@ -1,25 +1,23 @@
-export function commitTurn(s,rules,finish){
+export function commitTurn(s,r,fin){
   if(!mayCommit(s))return
   movePhase(s,'COMMIT_GUARD')
-  const discard=discardHand(s)
-  const budget=bankEnergy(s)
-  const ticks=tickStatuses(s)
-  const result={discard,budget,ticks,strikes:[],taken:0,retained:0}
-  if(finish(s,rules.clear))return {...result,screen:s.screen}
-  rules.expireHazards(s)
+  const dc=discardHand(s),bg=bankEnergy(s),tk=tickStatuses(s)
+  const res={discard:dc,budget:bg,ticks:tk,strikes:[],taken:0,retained:0}
+  if(fin(s,r.clear))return {...res,screen:s.screen}
+  r.expireHazards(s)
   movePhase(s,'ENEMY_ACT')
-  result.strikes=resolveEnemies(s,rules)
+  res.strikes=resolveEnemies(s,r)
   movePhase(s,'RESOLVE_END')
-  result.taken=result.strikes.reduce((total,event)=>total+event.taken,0)
-  result.retained=retainGuard(s)
-  result.decay=decayCounters(s)
-  if(!finish(s,rules.clear)){
+  res.taken=res.strikes.reduce((t,e)=>t+e.taken,0)
+  res.retained=retainGuard(s)
+  res.decay=decayCounters(s)
+  if(!fin(s,r.clear)){
     s.turn++
     movePhase(s,'PLAYER_DRAW')
-    rules.startTurn(s)
-    if(!s.hp)finish(s,rules.clear)
+    r.startTurn(s)
+    if(!s.hp)fin(s,r.clear)
   }
-  return {...result,screen:s.screen}
+  return {...res,screen:s.screen}
 }
 import {mayCommit,movePhase} from './turn-state-machine.js'
 import {discardHand} from './discard-phase-rules.js'

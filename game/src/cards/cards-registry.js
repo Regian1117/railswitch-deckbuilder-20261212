@@ -1,4 +1,23 @@
-export const cardRegistry=build()
+export function buildCards(){
+  const f={
+    'left-bulwark':bulwark,'left-anchor':anchor,'left-counter':counter,'left-fortify':fortify,
+    'mainline-ram':ram,'mainline-overdrive':overdrive,'mainline-breaker':breaker,'mainline-surge':surge,
+    'right-shunt':shunt,'right-draw':draw,'right-tempo':tempo,'right-flare':flare,
+    'any-track':track,'rare-viaduct':viaduct,'rare-forge':forge,'boss-trophy':trophy,'derail-hazard':hazard,
+  }
+  const pool=Object.entries(f).flatMap(([family,list])=>list.map(c=>({...c,family})))
+  pool.push(...signatures(railcars))
+  const pri=['SHUNT+','COUPLER SLAM','IRON BUFFER','SIGNAL FLARE','BRAKE LOCK','SPLIT AXLE',
+    'RAILBREAKER','VIADUCT RAM','SWITCHBLADE','GILT PLATE','ARC DRIVER','RIDGE DASH']
+  const ord=n=>pri.includes(n)?pri.indexOf(n):12
+  pool.sort((a,b)=>ord(a.name)-ord(b.name))
+  const cards=pool.map((c,id)=>({...c,id,rank:0,tags:tagCard(c)})),index=synergyIndex(cards)
+  return {
+    cards,forms:cards.flatMap(profiles),index,jams:index.get('jam'),
+    deck:id=>startingDeck(railcars[id],cards),rares:bosses=>forgePool(index,bosses),
+    draft:bosses=>cards.filter(c=>!c.curse&&(bosses||c.family!=='boss-trophy')),
+  }
+}
 import {bulwark} from './left-bulwark-cards.js'
 import {anchor} from './left-anchor-cards.js'
 import {counter} from './left-counter-cards.js'
@@ -20,24 +39,4 @@ import {railcars} from '../signals/signals-registry.js'
 import {signatures,startingDeck} from './starter-railcar-decks.js'
 import {profiles} from './track-form-evolutions.js'
 import {tagCard,synergyIndex,forgePool} from './card-synergy-tags.js'
-function build(){
-  const families={
-    'left-bulwark':bulwark,'left-anchor':anchor,'left-counter':counter,'left-fortify':fortify,
-    'mainline-ram':ram,'mainline-overdrive':overdrive,'mainline-breaker':breaker,'mainline-surge':surge,
-    'right-shunt':shunt,'right-draw':draw,'right-tempo':tempo,'right-flare':flare,
-    'any-track':track,'rare-viaduct':viaduct,'rare-forge':forge,'boss-trophy':trophy,'derail-hazard':hazard,
-  }
-  const pool=Object.entries(families).flatMap(([family,list])=>list.map(c=>({...c,family})))
-  pool.push(...signatures(railcars))
-  const priority=['SHUNT+','COUPLER SLAM','IRON BUFFER','SIGNAL FLARE','BRAKE LOCK','SPLIT AXLE',
-    'RAILBREAKER','VIADUCT RAM','SWITCHBLADE','GILT PLATE','ARC DRIVER','RIDGE DASH']
-  const order=n=>priority.includes(n)?priority.indexOf(n):12
-  pool.sort((a,b)=>order(a.name)-order(b.name))
-  const cards=pool.map((c,id)=>({...c,id,rank:0,tags:tagCard(c)}))
-  const index=synergyIndex(cards)
-  return {
-    cards,forms:cards.flatMap(profiles),index,jams:index.get('jam'),
-    deck:id=>startingDeck(railcars[id],cards),rares:bosses=>forgePool(index,bosses),
-    draft:bosses=>cards.filter(c=>!c.curse&&(bosses||c.family!=='boss-trophy')),
-  }
-}
+export const cardRegistry=buildCards()

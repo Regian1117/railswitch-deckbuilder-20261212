@@ -1,20 +1,16 @@
-export function chainPlan(s,lane,form){
-  const combo=alignment(s,lane,form)
-  const previous=s.chain||[]
-  const chain=previous.concat(lane).slice(-3)
-  const ordered=chain.length===3&&chain.every((rail,index)=>rail===index)
-  const precision=ordered&&combo.overdrive
-  const extra=precision?Math.min(8,2+s.combo*2):0
+export function chainPlan(s,ln,fm){
+  const cb=alignment(s,ln,fm),ch=(s.chain||[]).concat(ln).slice(-3)
+  const ord=ch.length===3&&ch.every((r,i)=>r===i),pr=ord&&cb.overdrive
+  const ex=pr?Math.min(8,2+s.combo*2):0
   return {
-    ...combo,chain,ordered,precision,
-    burst:combo.burst+extra,extra,
-    charge:precision?1:0,
+    ...cb,chain:ch,ordered:ord,precision:pr,
+    burst:cb.burst+ex,extra:ex,
+    charge:pr?1:0,
   }
 }
 import {alignment,activate} from './three-track-overdrive-combo.js'
 export function commitChain(s,p){
-  activate(s,p)
-  s.chain=p.chain
+  activate(s,p);s.chain=p.chain
   if(p.overdrive){
     s.overload=true
     s.surge+=p.charge
