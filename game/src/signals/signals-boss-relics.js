@@ -1,54 +1,26 @@
-export const boss = [
-  {
-    id: 30,
-    name: 'ASH CROWN',
-    lane: 1,
-    stat: 'damage',
-    power: 4,
-    trigger: 'first',
-    hook: 'exhaust',
-  },
-  {
-    id: 31,
-    name: 'CROWN MINT',
-    lane: 2,
-    stat: 'gold',
-    power: 2,
-    trigger: 'station',
-  },
-  {
-    id: 32,
-    name: 'FROZEN SEAL',
-    lane: 0,
-    stat: 'block',
-    power: 6,
-    trigger: 'drive',
-    hook: 'retain',
-  },
-  {
-    id: 33,
-    name: 'ROYAL WRIT',
-    lane: 1,
-    stat: 'damage',
-    power: 3,
-    trigger: 'chain',
-    hook: 'discount',
-  },
-  {
-    id: 34,
-    name: 'GLACIER HEART',
-    lane: 0,
-    stat: 'heal',
-    power: 3,
-    trigger: 'station',
-  },
-  {
-    id: 35,
-    name: 'STORM CELL',
-    lane: 2,
-    stat: 'block',
-    power: 5,
-    trigger: 'drive',
-    hook: 'bank',
-  },
+export function bossSignals(t){
+  return t?boss.filter(x=>x.trigger===t):boss
+}
+const s=(id,name,lane,stat,power,trigger,hook)=>({
+  id,name,lane,stat,power,trigger,...(hook?{hook}:{}),
+})
+export const boss=[
+  s(30,'ASH CROWN',1,'damage',4,'first','exhaust'),
+  s(31,'CROWN MINT',2,'gold',2,'station'),
+  s(32,'FROZEN SEAL',0,'block',6,'drive','retain'),
+  s(33,'ROYAL WRIT',1,'damage',3,'chain','discount'),
+  s(34,'GLACIER HEART',0,'heal',3,'station'),
+  s(35,'STORM CELL',2,'block',5,'drive','bank'),
 ]
+export function bossSignalById(id){
+  return boss.find(x=>x.id===id)||null
+}
+export function bossSignalNames(){
+  return boss.map(x=>x.name)
+}
+export function bossSignalHooks(){
+  return boss.filter(x=>x.hook).map(x=>x.hook)
+}
+export function bossSignalCount(){
+  return boss.length
+}

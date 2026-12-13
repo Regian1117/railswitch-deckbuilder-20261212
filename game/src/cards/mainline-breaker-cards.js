@@ -1,74 +1,26 @@
-export const breaker = [
-  {
-    name: 'TEETH OF ICE',
-    lane: 1, cost: 1,
-    type: 'DMG', value: 12,
-    trait: 'Pierce',
-    tracks: [
-      { armor: 2 },
-      { shatter: 8 },
-      { scry: 2 },
-    ],
-  },
-  {
-    name: 'CRACK GAUGE',
-    fortified: 4,
-    lane: 1, cost: 1,
-    type: 'DMG', value: 8,
-    trait: 'Derailed',
-    tracks: [
-      { reflect: 3 },
-      { shatter: 10 },
-      { draw: 1 },
-    ],
-  },
-  {
-    name: 'TUNNEL PUNCH',
-    pierce: 5,
-    lane: 1, cost: 2,
-    type: 'DMG', value: 19,
-    trait: 'Derailed',
-    tracks: [
-      { armor: 7 },
-      { proc: 'Vulnerable' },
-      { coins: 6 },
-    ],
-  },
-  {
-    name: 'SPIKE DRIVER',
-    lane: 1, cost: 2,
-    type: 'DMG', value: 20,
-    trait: 'Pierce',
-    tracks: [
-      { barrier: 6 },
-      { strike: 4 },
-      { shunt: 1 },
-    ],
-  },
-  {
-    name: 'FAULT LINE',
-    pierce: 2,
-    fortified: 4,
-    lane: 1, cost: 1,
-    type: 'DMG', value: 10,
-    trait: 'Stun',
-    tracks: [
-      { retainBlock: 3 },
-      { shatter: 5 },
-      { discount: 1 },
-    ],
-  },
-  {
-    name: 'ROCK DRILL',
-    retain: true,
-    fortified: 8,
-    lane: 1, cost: 3,
-    type: 'DMG', value: 28,
-    trait: 'Pierce',
-    tracks: [
-      { reflect: 8 },
-      { proc: 'Burn' },
-      { draw: 2 },
-    ],
-  },
+export function mainlineBreakerCards(maxCost=9){
+  return breaker.filter(c=>c.cost<=maxCost)
+}
+const c=(name,cost,type,value,trait,tracks,extra)=>({name,lane:1,cost,type,value,trait,tracks,...extra})
+export const breaker=[
+c('TEETH OF ICE',1,'DMG',12,'Pierce',
+  [{armor:2},
+  {shatter:8},
+  {scry:2}]),
+c('CRACK GAUGE',1,'DMG',8,'Derailed',
+  [{reflect:3},
+  {shatter:10},
+  {draw:1}],{fortified:4}),
+c('TUNNEL PUNCH',2,'DMG',19,'Derailed',
+  [{armor:7},
+  {proc:'Vulnerable'},{coins:6}],{pierce:5}),
+c('SPIKE DRIVER',2,'DMG',20,'Pierce',
+  [{barrier:6},
+  {strike:4},{shunt:1}]),
+c('FAULT LINE',1,'DMG',10,'Stun',
+  [{retainBlock:3},
+  {shatter:5},{discount:1}],{pierce:2,fortified:4}),
+c('ROCK DRILL',3,'DMG',28,'Pierce',
+  [{reflect:8},
+  {proc:'Burn'},{draw:2}],{retain:true,fortified:8}),
 ]

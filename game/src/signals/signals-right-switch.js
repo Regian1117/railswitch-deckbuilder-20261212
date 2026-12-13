@@ -1,58 +1,27 @@
-export const right = [
-  {
-    id: 15,
-    name: 'COPPER SHUNT',
-    lane: 2,
-    stat: 'damage',
-    power: 3,
-    trigger: 'play',
-  },
-  {
-    id: 16,
-    name: 'SWITCH BELL',
-    lane: 2,
-    stat: 'block',
-    power: 4,
-    trigger: 'lock',
-  },
-  {
-    id: 17,
-    name: 'BLUE VANE',
-    lane: 2,
-    stat: 'block',
-    power: 2,
-    trigger: 'play',
-  },
-  {
-    id: 18,
-    name: 'QUICKSILVER',
-    lane: 2,
-    stat: 'heal',
-    power: 1,
-    trigger: 'play',
-  },
-  {
-    id: 19,
-    name: 'WING NUT',
-    lane: 2,
-    stat: 'damage',
-    power: 6,
-    trigger: 'chain',
-  },
-  {
-    id: 20,
-    name: 'VELOCITY DIAL',
-    lane: 2,
-    stat: 'gold',
-    power: 2,
-    trigger: 'play',
-  },
-  {
-    id: 21,
-    name: 'STAR ARC',
-    lane: 2,
-    stat: 'damage',
-    power: 5,
-    trigger: 'drive',
-  },
+export function rightSignals(t){
+  return t?right.filter(x=>x.trigger===t):right
+}
+const s=(id,name,stat,power,trigger)=>({
+  id,name,lane:2,stat,power,trigger,
+})
+export const right=[
+  s(15,'COPPER SHUNT','damage',3,'play'),
+  s(16,'SWITCH BELL','block',4,'lock'),
+  s(17,'BLUE VANE','block',2,'play'),
+  s(18,'QUICKSILVER','heal',1,'play'),
+  s(19,'WING NUT','damage',6,'chain'),
+  s(20,'VELOCITY DIAL','gold',2,'play'),
+  s(21,'STAR ARC','damage',5,'drive'),
 ]
+export function rightSignalById(id){
+  return right.find(x=>x.id===id)||null
+}
+export function rightSignalNames(){
+  return right.map(x=>x.name)
+}
+export function rightSignalCount(){
+  return right.length
+}
+export function rightDamageSignals(){
+  return right.filter(x=>x.stat==='damage')
+}

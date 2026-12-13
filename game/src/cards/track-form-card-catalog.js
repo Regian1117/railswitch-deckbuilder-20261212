@@ -24,7 +24,7 @@ export function forge(card,mode=1){
     heavy ? (card.id === 7 ? 8 : 5) : 2
   return {
     ...card,
-    name: card.name + (heavy ? '+FORGED' : ' II'),
+    name: card.name + (heavy ? '+' : ' II'),
     rank: mode,
     ignite: !!card.ignite || (heavy && [5,7].includes(card.id)),
     value: card.value + gain,

@@ -20,11 +20,13 @@ import {planCard} from '../flow/turn-plan-preview.js'
 import {remember} from '../flow/undo-last-card-snap.js'
 import {remainingTarget,finishEncounter} from '../flow/end-turn-outcome.js'
 import {upgradedForm as trackForm,resolvePlay,procStatus,railDamage,energyCost,guardGain} from '../rules/rules-registry.js'
+import {contextualize} from '../cards/track-form-evolutions.js'
 import {signalBonus} from '../signals/signal-relic-synergies.js'
+import {chassis} from '../signals/signals-registry.js'
 import {applyHit} from '../enemies/two-phase-act-bosses.js'
 import {station,clear,deal} from '../depth/RunVariance.js'
 
 const rules={
-  routeChoice,station,alignment,trackForm,signalBonus,
+  routeChoice,station,alignment,trackForm,contextualize,signalBonus,chassis,
   trackHazard,procStatus,railDamage,energyCost,guardGain,attacks
 }

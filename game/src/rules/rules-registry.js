@@ -1,3 +1,30 @@
+export function validateCombatState(s){
+  if(!s||typeof s!=='object')return false
+  if(!Array.isArray(s.hand)||!Array.isArray(s.foes))return false
+  return s.hp>=0&&s.energy>=0&&s.mile>=1
+}
+
+export function ruleModuleCount(){
+  return ruleDomains.length
+}
+
+const ruleDomains=[
+  'begin-turn-reset',
+  'energy-cost-rules',
+  'track-upgrade-rules',
+  'pierce-and-shatter-rules',
+  'apply-rail-damage',
+  'block-and-guard-rules',
+  'status-stack-engine',
+  'status-decay-rules',
+  'overdrive-chain-math',
+  'energy-surge-budget',
+  'draw-pile-cycling',
+  'scry-and-track-peek',
+  'exhaust-and-shunt-rules',
+  'play-card-resolver',
+]
+
 export * from './begin-turn-reset.js'
 export * from './energy-cost-rules.js'
 export * from './track-upgrade-rules.js'

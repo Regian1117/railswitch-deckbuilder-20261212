@@ -1,66 +1,28 @@
-export const main = [
-  {
-    id: 7,
-    name: 'VIADUCT COMPASS',
-    lane: 1,
-    stat: 'damage',
-    power: 2,
-    trigger: 'play',
-  },
-  {
-    id: 8,
-    name: 'AMBER RELAY',
-    lane: 1,
-    stat: 'damage',
-    power: 7,
-    trigger: 'drive',
-  },
-  {
-    id: 9,
-    name: 'SUMMIT LENS',
-    lane: 1,
-    stat: 'block',
-    power: 3,
-    trigger: 'play',
-  },
-  {
-    id: 10,
-    name: 'TUNNEL LAMP',
-    lane: 1,
-    stat: 'resistance',
-    power: 3,
-    trigger: 'play',
-  },
-  {
-    id: 11,
-    name: 'ECHO CHAMBER',
-    lane: 1,
-    stat: 'damage',
-    power: 4,
-    trigger: 'chain',
-  },
-  {
-    id: 12,
-    name: 'PRESSURE DIAL',
-    lane: 1,
-    stat: 'heal',
-    power: 2,
-    trigger: 'drive',
-  },
-  {
-    id: 13,
-    name: 'GOLD SPIKE',
-    lane: 1,
-    stat: 'gold',
-    power: 3,
-    trigger: 'first',
-  },
-  {
-    id: 14,
-    name: 'BRASS SEMAPHORE',
-    lane: 1,
-    stat: 'heal',
-    power: 1,
-    trigger: 'play',
-  },
+export function mainlineSignals(t){
+  return t?main.filter(x=>x.trigger===t):main
+}
+const s=(id,name,stat,power,trigger)=>({
+  id,name,lane:1,stat,power,trigger,
+})
+export const main=[
+  s(7,'VIADUCT COMPASS','damage',2,'play'),
+  s(8,'AMBER RELAY','damage',7,'drive'),
+  s(9,'SUMMIT LENS','block',3,'play'),
+  s(10,'TUNNEL LAMP','resistance',3,'play'),
+  s(11,'ECHO CHAMBER','damage',4,'chain'),
+  s(12,'PRESSURE DIAL','heal',2,'drive'),
+  s(13,'GOLD SPIKE','gold',3,'first'),
+  s(14,'BRASS SEMAPHORE','heal',1,'play'),
 ]
+export function mainSignalById(id){
+  return main.find(x=>x.id===id)||null
+}
+export function mainSignalNames(){
+  return main.map(x=>x.name)
+}
+export function mainSignalCount(){
+  return main.length
+}
+export function mainSignalStats(){
+  return main.map(x=>x.stat)
+}

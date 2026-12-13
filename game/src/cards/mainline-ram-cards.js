@@ -1,72 +1,26 @@
-export const ram = [
-  {
-    name: 'COUPLER SLAM',
-    lane: 1, cost: 1,
-    type: 'DMG', value: 13,
-    trait: 'Derailed',
-    tracks: [
-      { armor: 2 },
-      { strike: 2 },
-      { coins: 2 },
-    ],
-  },
-  {
-    name: 'SPLIT AXLE',
-    lane: 1, cost: 1,
-    type: 'DMG', value: 9,
-    trait: '',
-    tracks: [
-      { barrier: 2 },
-      { shatter: 4 },
-      { scry: 1 },
-    ],
-  },
-  {
-    name: 'PILOT BEAM',
-    fortified: 6,
-    lane: 1, cost: 2,
-    type: 'DMG', value: 21,
-    trait: '',
-    tracks: [
-      { armor: 6 },
-      { strike: 5 },
-      { draw: 1 },
-    ],
-  },
-  {
-    name: 'GRANITE NOSE',
-    lane: 1, cost: 2,
-    type: 'DMG', value: 18,
-    trait: 'Pierce',
-    tracks: [
-      { retainBlock: 4 },
-      { strike: 6 },
-      { discount: 1 },
-    ],
-  },
-  {
-    name: 'COAL HAMMER',
-    pierce: 4,
-    lane: 1, cost: 1,
-    type: 'DMG', value: 11,
-    trait: 'Weak',
-    tracks: [
-      { reflect: 3 },
-      { proc: 'Weak' },
-      { coins: 4 },
-    ],
-  },
-  {
-    name: 'SNOWPLOW',
-    exhaustDraw: 2,
-    fortified: 8,
-    lane: 1, cost: 3,
-    type: 'DMG', value: 31,
-    trait: 'Exhaust',
-    tracks: [
-      { armor: 12 },
-      { shatter: 15 },
-      { draw: 2 },
-    ],
-  },
+export function mainlineRamCards(maxCost=9){
+  return ram.filter(c=>c.cost<=maxCost)
+}
+const c=(name,cost,type,value,trait,tracks,extra)=>({name,lane:1,cost,type,value,trait,tracks,...extra})
+export const ram=[
+c('COUPLER SLAM',1,'DMG',21,'Derailed',
+  [{armor:2},
+  {shatter:4},
+  {coins:2}]),
+c('SPLIT AXLE',1,'DMG',9,'',
+  [{barrier:2},
+  {shatter:4},
+  {scry:1}]),
+c('PILOT BEAM',2,'DMG',21,'',
+  [{armor:6},
+  {strike:5},{draw:1}],{fortified:6}),
+c('GRANITE NOSE',2,'DMG',18,'Pierce',
+  [{retainBlock:4},
+  {strike:6},{discount:1}]),
+c('COAL HAMMER',1,'DMG',11,'Weak',
+  [{reflect:3},
+  {proc:'Weak'},{coins:4}],{pierce:4}),
+c('SNOWPLOW',3,'DMG',31,'Exhaust',
+  [{armor:12},
+  {shatter:15},{draw:2}],{exhaustDraw:2,fortified:8}),
 ]

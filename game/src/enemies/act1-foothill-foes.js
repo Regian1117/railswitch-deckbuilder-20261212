@@ -1,75 +1,26 @@
-export const foothill = [
-  {
-    name: 'SWITCH-LANCER',
-    hull: 26, power: 6,
-    actions: [
-      { move: 'lock', lane: 1 },
-      { move: 'guard', amount: 8 },
-      { move: 'attack', amount: 4 },
-    ],
-  },
-  {
-    name: 'SIGNAL-PHANTOM',
-    hull: 22, power: 5,
-    actions: [
-      { move: 'mine', lane: 2 },
-      { move: 'hex' },
-      { move: 'attack', amount: 2 },
-    ],
-  },
-  {
-    name: 'RIFT JACKAL',
-    hull: 24, power: 6,
-    actions: [
-      { move: 'double', amount: 2 },
-      { move: 'attack', amount: 1 },
-      { move: 'guard', amount: 5 },
-    ],
-  },
-  {
-    name: 'CRAG HAUNT',
-    hull: 28, power: 5,
-    armor: 3,
-    actions: [
-      { move: 'blockade', lane: 0 },
-      { move: 'guard', amount: 7 },
-      { move: 'double', amount: 1 },
-    ],
-  },
-  {
-    name: 'ICE DRONE',
-    hull: 21, power: 5,
-    actions: [
-      { move: 'mine', lane: 1 },
-      { move: 'jam', jam: 0 },
-      { move: 'attack', amount: 3 },
-    ],
-  },
-  {
-    name: 'GULLY JUDGE',
-    hull: 30, power: 7,
-    actions: [
-      { move: 'guard', amount: 9 },
-      { move: 'lock', lane: 2 },
-      { move: 'attack', amount: 2 },
-    ],
-  },
-  {
-    name: 'VAULT JACKAL',
-    hull: 25, power: 5,
-    actions: [
-      { move: 'double', amount: 1 },
-      { move: 'mine', lane: 0 },
-      { move: 'hex' },
-    ],
-  },
-  {
-    name: 'STORM HAUNT',
-    hull: 23, power: 6,
-    actions: [
-      { move: 'jam', jam: 1 },
-      { move: 'guard', amount: 6 },
-      { move: 'lock', lane: 0 },
-    ],
-  },
+export function foothillFoes(){
+  return foothill
+}
+const m=(move,v)=>move==='hex'?{move}:move==='jam'?{move,jam:v}:['lock','mine','blockade'].includes(move)?{move,lane:v}:{move,amount:v}
+const f=(name,hull,power,actions,armor=0)=>({
+  name,hull,power,...(armor?{armor}:{}),actions,
+})
+export const foothill=[
+f('SWITCH-LANCER',26,6,
+  [m('lock',1),m('guard',8),m('attack',4)]),
+f('SIGNAL-PHANTOM',22,5,
+  [m('mine',2),m('hex'),m('attack',2)]),
+f('RIFT JACKAL',24,6,
+  [m('double',2),m('attack',1),m('guard',5)]),
+f('CRAG HAUNT',28,5,
+  [m('blockade',0),m('guard',7),m('double',1)],3),
+f('ICE DRONE',21,5,
+  [m('mine',1),m('jam',0),m('attack',3)]),
+f('GULLY JUDGE',30,7,
+  [m('guard',9),m('lock',2),m('attack',2)]),
+f('VAULT JACKAL',25,5,
+  [m('double',1),m('mine',0),m('hex')]),
+f('STORM HAUNT',23,6,
+  [m('jam',1),m('guard',6),m('lock',0)]),
 ]
+export function foothillCount(){return foothill.length}

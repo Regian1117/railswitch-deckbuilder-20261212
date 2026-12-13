@@ -1,77 +1,26 @@
-export const trestle = [
-  {
-    name: 'CEDAR WOLF',
-    hull: 28, power: 8,
-    actions: [
-      { move: 'double', amount: 4 },
-      { move: 'attack', amount: 3 },
-      { move: 'mine', lane: 2 },
-    ],
-  },
-  {
-    name: 'RIVET CROW',
-    hull: 23, power: 7,
-    actions: [
-      { move: 'jam', jam: 3 },
-      { move: 'triple', amount: 2 },
-      { move: 'lock', lane: 1 },
-    ],
-  },
-  {
-    name: 'WOODEN GIANT',
-    hull: 36, power: 8,
-    armor: 7,
-    actions: [
-      { move: 'guard', amount: 14 },
-      { move: 'blockade', lane: 2 },
-      { move: 'attack', amount: 6 },
-    ],
-  },
-  {
-    name: 'SAWTOOTH',
-    hull: 26, power: 6,
-    actions: [
-      { move: 'triple', amount: 3 },
-      { move: 'mine', lane: 0 },
-      { move: 'double', amount: 2 },
-    ],
-  },
-  {
-    name: 'TAR PHANTOM',
-    hull: 25, power: 7,
-    actions: [
-      { move: 'mine', lane: 1 },
-      { move: 'hex' },
-      { move: 'jam', jam: 0 },
-    ],
-  },
-  {
-    name: 'BEAM BEETLE',
-    hull: 33, power: 6,
-    armor: 5,
-    actions: [
-      { move: 'blockade', lane: 0 },
-      { move: 'double', amount: 4 },
-      { move: 'guard', amount: 13 },
-    ],
-  },
-  {
-    name: 'SCAFFOLD FOX',
-    hull: 27, power: 8,
-    actions: [
-      { move: 'lock', lane: 2 },
-      { move: 'attack', amount: 4 },
-      { move: 'hex' },
-    ],
-  },
-  {
-    name: 'ASH PORTER',
-    hull: 31, power: 7,
-    armor: 3,
-    actions: [
-      { move: 'guard', amount: 8 },
-      { move: 'jam', jam: 4 },
-      { move: 'mine', lane: 2 },
-    ],
-  },
+export function trestleFoes(){
+  return trestle
+}
+const m=(move,v)=>move==='hex'?{move}:move==='jam'?{move,jam:v}:['lock','mine','blockade'].includes(move)?{move,lane:v}:{move,amount:v}
+const f=(name,hull,power,actions,armor=0)=>({
+  name,hull,power,...(armor?{armor}:{}),actions,
+})
+export const trestle=[
+f('CEDAR WOLF',28,8,
+  [m('double',4),m('attack',3),m('mine',2)]),
+f('RIVET CROW',23,7,
+  [m('jam',3),m('triple',2),m('lock',1)]),
+f('WOODEN GIANT',36,8,
+  [m('guard',14),m('blockade',2),m('attack',6)],7),
+f('SAWTOOTH',26,6,
+  [m('triple',3),m('mine',0),m('double',2)]),
+f('TAR PHANTOM',25,7,
+  [m('mine',1),m('hex'),m('jam',0)]),
+f('BEAM BEETLE',33,6,
+  [m('blockade',0),m('double',4),m('guard',13)],5),
+f('SCAFFOLD FOX',27,8,
+  [m('lock',2),m('attack',4),m('hex')]),
+f('ASH PORTER',31,7,
+  [m('guard',8),m('jam',4),m('mine',2)],3),
 ]
+export function trestleCount(){return trestle.length}

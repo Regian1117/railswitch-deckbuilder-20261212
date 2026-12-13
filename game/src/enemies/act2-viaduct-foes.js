@@ -1,77 +1,26 @@
-export const viaduct = [
-  {
-    name: 'CABLE THIEF',
-    hull: 23, power: 7,
-    actions: [
-      { move: 'mine', lane: 0 },
-      { move: 'double', amount: 2 },
-      { move: 'guard', amount: 6 },
-    ],
-  },
-  {
-    name: 'TOLL COLLECTOR',
-    hull: 32, power: 6,
-    armor: 2,
-    actions: [
-      { move: 'lock', lane: 1 },
-      { move: 'jam', jam: 2 },
-      { move: 'attack', amount: 5 },
-    ],
-  },
-  {
-    name: 'SPAN MOTH',
-    hull: 21, power: 5,
-    actions: [
-      { move: 'triple', amount: 1 },
-      { move: 'hex' },
-      { move: 'mine', lane: 2 },
-    ],
-  },
-  {
-    name: 'ARCH SENTINEL',
-    hull: 34, power: 7,
-    armor: 6,
-    actions: [
-      { move: 'guard', amount: 12 },
-      { move: 'blockade', lane: 0 },
-      { move: 'double', amount: 3 },
-    ],
-  },
-  {
-    name: 'ROPE WALKER',
-    hull: 26, power: 6,
-    actions: [
-      { move: 'double', amount: 3 },
-      { move: 'lock', lane: 2 },
-      { move: 'jam', jam: 1 },
-    ],
-  },
-  {
-    name: 'GLASS DIVER',
-    hull: 24, power: 8,
-    actions: [
-      { move: 'attack', amount: 5 },
-      { move: 'mine', lane: 1 },
-      { move: 'guard', amount: 4 },
-    ],
-  },
-  {
-    name: 'PYLON CRAB',
-    hull: 31, power: 5,
-    armor: 4,
-    actions: [
-      { move: 'blockade', lane: 1 },
-      { move: 'guard', amount: 10 },
-      { move: 'triple', amount: 2 },
-    ],
-  },
-  {
-    name: 'BELL KEEPER',
-    hull: 27, power: 7,
-    actions: [
-      { move: 'hex' },
-      { move: 'double', amount: 2 },
-      { move: 'lock', lane: 0 },
-    ],
-  },
+export function viaductFoes(){
+  return viaduct
+}
+const m=(move,v)=>move==='hex'?{move}:move==='jam'?{move,jam:v}:['lock','mine','blockade'].includes(move)?{move,lane:v}:{move,amount:v}
+const f=(name,hull,power,actions,armor=0)=>({
+  name,hull,power,...(armor?{armor}:{}),actions,
+})
+export const viaduct=[
+f('CABLE THIEF',23,7,
+  [m('mine',0),m('double',2),m('guard',6)]),
+f('TOLL COLLECTOR',32,6,
+  [m('lock',1),m('jam',2),m('attack',5)],2),
+f('SPAN MOTH',21,5,
+  [m('triple',1),m('hex'),m('mine',2)]),
+f('ARCH SENTINEL',34,7,
+  [m('guard',12),m('blockade',0),m('double',3)],6),
+f('ROPE WALKER',26,6,
+  [m('double',3),m('lock',2),m('jam',1)]),
+f('GLASS DIVER',24,8,
+  [m('attack',5),m('mine',1),m('guard',4)]),
+f('PYLON CRAB',31,5,
+  [m('blockade',1),m('guard',10),m('triple',2)],4),
+f('BELL KEEPER',27,7,
+  [m('hex'),m('double',2),m('lock',0)]),
 ]
+export function viaductCount(){return viaduct.length}

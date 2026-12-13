@@ -1,68 +1,29 @@
-export const sovereign = [
-  {
-    name: 'SOVEREIGN',
-    hull: 64,
-    secondHull: 72,
-    phases: [
-      {
-        power: 12,
-        guard: 6,
-        actions: [
-          { move: 'lock', lane: 1 },
-          { move: 'guard', amount: 20 },
-          {
-            move: 'triple',
-            amount: 6,
-            sunder: 2,
-          },
-        ],
-      },
-      {
-        power: 18,
-        guard: 16,
-        actions: [
-          { move: 'mine', lane: 2 },
-          {
-            move: 'double',
-            amount: 10,
-            sunder: 3,
-          },
-          { move: 'blockade', lane: 0 },
-        ],
-      },
-    ],
-  },
-  {
-    name: 'TERMINUS REX',
-    hull: 60,
-    secondHull: 68,
-    phases: [
-      {
-        power: 11,
-        guard: 6,
-        actions: [
-          { move: 'mine', lane: 0 },
-          {
-            move: 'double',
-            amount: 6,
-            sunder: 2,
-          },
-          { move: 'hex' },
-        ],
-      },
-      {
-        power: 17,
-        guard: 12,
-        actions: [
-          {
-            move: 'triple',
-            amount: 10,
-            sunder: 3,
-          },
-          { move: 'lock', lane: 2 },
-          { move: 'jam', jam: 4 },
-        ],
-      },
-    ],
-  },
+export function sovereignProfile(phase=1){
+  return sovereign[0].phases[phase-1]
+}
+const m=(move,v,s)=>move==='hex'?{move}:move==='jam'?{move,jam:v}:['lock','mine','blockade'].includes(move)?{move,lane:v}:{move,amount:v,...(s?{sunder:s}:{})}
+const p=(power,guard,actions)=>({
+  power,guard,actions,
+})
+export const sovereign=[
+{
+  name:'SOVEREIGN',
+  hull:64,secondHull:72,
+  phases:[
+    p(12,6,[m('lock',1),m('guard',20),m('triple',6,2)]),
+    p(18,16,[m('mine',2),m('double',10,3),m('blockade',0)]),
+  ],
+},
+{
+  name:'TERMINUS REX',
+  hull:60,secondHull:68,
+  phases:[
+    p(11,6,[m('mine',0),m('double',6,2),m('hex')]),
+    p(17,12,[m('triple',10,3),m('lock',2),m('jam',4)]),
+  ],
+},
 ]
+export function sovereignTotalHull(index=0){
+  const b=sovereign[index]
+  return b?b.hull+b.secondHull:0
+}

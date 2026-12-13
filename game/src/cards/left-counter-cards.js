@@ -1,72 +1,26 @@
-export const counter = [
-  {
-    name: 'BACKLASH',
-    fortified: 4,
-    lane: 0, cost: 1,
-    type: 'BLOCK', value: 7,
-    trait: '',
-    tracks: [
-      { reflect: 8 },
-      { strike: 6 },
-      { coins: 3 },
-    ],
-  },
-  {
-    name: 'SPRING STEEL',
-    pierce: 3,
-    lane: 0, cost: 1,
-    type: 'DMG', value: 8,
-    trait: '+3 Block',
-    tracks: [
-      { reflect: 5 },
-      { shatter: 4 },
-      { draw: 1 },
-    ],
-  },
-  {
-    name: 'MIRROR ICE',
-    retain: true,
-    lane: 0, cost: 2,
-    type: 'BLOCK', value: 13,
-    trait: 'Weak',
-    tracks: [
-      { reflect: 12 },
-      { proc: 'Weak' },
-      { scry: 2 },
-    ],
-  },
-  {
-    name: 'KICKBACK',
-    exhaustDraw: 1,
-    lane: 0, cost: 0,
-    type: 'DMG', value: 3,
-    trait: 'Exhaust',
-    tracks: [
-      { reflect: 4 },
-      { strike: 3 },
-      { shunt: 1 },
-    ],
-  },
-  {
-    name: 'REBOUND RAIL',
-    lane: 0, cost: 2,
-    type: 'DMG', value: 13,
-    trait: 'Draw 1',
-    tracks: [
-      { reflect: 7 },
-      { proc: 'Burn' },
-      { discount: 1 },
-    ],
-  },
-  {
-    name: 'BUFFER SPIKE',
-    lane: 0, cost: 1,
-    type: 'BLOCK', value: 6,
-    trait: 'Pierce',
-    tracks: [
-      { reflect: 9 },
-      { strike: 8 },
-      { scry: 1 },
-    ],
-  },
+export function leftCounterCards(maxCost=9){
+  return counter.filter(c=>c.cost<=maxCost)
+}
+const c=(name,cost,type,value,trait,tracks,extra)=>({name,lane:0,cost,type,value,trait,tracks,...extra})
+export const counter=[
+c('BACKLASH',1,'BLOCK',7,'',
+  [{reflect:8},
+  {strike:6},
+  {coins:3}],{fortified:4}),
+c('SPRING STEEL',1,'DMG',8,'+3 Block',
+  [{reflect:5},
+  {shatter:4},
+  {draw:1}],{pierce:3}),
+c('MIRROR ICE',2,'BLOCK',13,'Weak',
+  [{reflect:12},
+  {proc:'Weak'},{scry:2}],{retain:true}),
+c('KICKBACK',0,'DMG',3,'Exhaust',
+  [{reflect:4},
+  {strike:3},{shunt:1}],{exhaustDraw:1}),
+c('REBOUND RAIL',2,'DMG',13,'Draw 1',
+  [{reflect:7},
+  {proc:'Burn'},{discount:1}]),
+c('RAIL SPIKE',1,'DMG',8,'+4 Block',
+  [{armor:4},
+  {strike:3},{coins:2}]),
 ]

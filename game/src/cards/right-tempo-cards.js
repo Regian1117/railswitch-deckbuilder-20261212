@@ -1,72 +1,26 @@
-export const tempo = [
-  {
-    name: 'RIDGE DASH',
-    lane: 2, cost: 1,
-    type: 'DMG', value: 8,
-    trait: 'Draw 1',
-    tracks: [
-      { armor: 2 },
-      { strike: 3 },
-      { discount: 1 },
-    ],
-  },
-  {
-    name: 'QUICK RELEASE',
-    lane: 2, cost: 1,
-    type: 'DMG', value: 5,
-    trait: '+1 Energy',
-    tracks: [
-      { reflect: 2 },
-      { shatter: 3 },
-      { coins: 3 },
-    ],
-  },
-  {
-    name: 'LOOSE COUPLER',
-    exhaustDraw: 1,
-    lane: 2, cost: 0,
-    type: 'BLOCK', value: 4,
-    trait: 'Exhaust',
-    tracks: [
-      { barrier: 4 },
-      { strike: 3 },
-      { discount: 1 },
-    ],
-  },
-  {
-    name: 'PASSING LOOP',
-    fortified: 5,
-    lane: 2, cost: 2,
-    type: 'DMG', value: 14,
-    trait: '+1 Energy',
-    tracks: [
-      { armor: 5 },
-      { strike: 6 },
-      { velocity: 2 },
-    ],
-  },
-  {
-    name: 'WIND SPRINT',
-    pierce: 4,
-    lane: 2, cost: 1,
-    type: 'DMG', value: 9,
-    trait: 'Weak',
-    tracks: [
-      { retainBlock: 2 },
-      { proc: 'Weak' },
-      { velocity: 3 },
-    ],
-  },
-  {
-    name: 'SLIPSTREAM',
-    retain: true,
-    lane: 2, cost: 2,
-    type: 'BLOCK', value: 12,
-    trait: 'Draw 2',
-    tracks: [
-      { depot: 6 },
-      { strike: 7 },
-      { discount: 1 },
-    ],
-  },
+export function rightTempoCards(maxCost=9){
+  return tempo.filter(c=>c.cost<=maxCost)
+}
+const c=(name,cost,type,value,trait,tracks,extra)=>({name,lane:2,cost,type,value,trait,tracks,...extra})
+export const tempo=[
+c('RIDGE DASH',1,'DMG',8,'Draw 1',
+  [{armor:2},
+  {strike:3},
+  {discount:1}]),
+c('QUICK RELEASE',1,'DMG',5,'+1 Energy',
+  [{reflect:2},
+  {shatter:3},
+  {coins:3}]),
+c('LOOSE COUPLER',0,'BLOCK',4,'Exhaust',
+  [{barrier:4},
+  {strike:3},{discount:1}],{exhaustDraw:1}),
+c('PASSING LOOP',2,'DMG',14,'+1 Energy',
+  [{armor:5},
+  {strike:6},{velocity:2}],{fortified:5}),
+c('WIND SPRINT',1,'DMG',9,'Weak',
+  [{retainBlock:2},
+  {proc:'Weak'},{velocity:3}],{pierce:4}),
+c('SLIPSTREAM',2,'BLOCK',12,'Draw 2',
+  [{depot:6},
+  {strike:7},{discount:1}],{retain:true}),
 ]

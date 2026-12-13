@@ -1,64 +1,29 @@
-export const borecolossus = [
-  {
-    name: 'BORE COLOSSUS',
-    hull: 55,
-    secondHull: 57,
-    phases: [
-      {
-        power: 10,
-        guard: 4,
-        actions: [
-          { move: 'guard', amount: 16 },
-          {
-            move: 'attack',
-            amount: 6,
-            sunder: 2,
-          },
-          { move: 'lock', lane: 1 },
-        ],
-      },
-      {
-        power: 14,
-        guard: 12,
-        actions: [
-          { move: 'blockade', lane: 2 },
-          {
-            move: 'double',
-            amount: 8,
-            sunder: 2,
-          },
-          { move: 'triple', amount: 5 },
-        ],
-      },
-    ],
-  },
-  {
-    name: 'COAL LEVIATHAN',
-    hull: 50,
-    secondHull: 53,
-    phases: [
-      {
-        power: 9,
-        guard: 4,
-        actions: [
-          { move: 'mine', lane: 1 },
-          { move: 'hex' },
-          { move: 'triple', amount: 5 },
-        ],
-      },
-      {
-        power: 13,
-        guard: 8,
-        actions: [
-          { move: 'jam', jam: 5 },
-          { move: 'mine', lane: 2 },
-          {
-            move: 'double',
-            amount: 9,
-            sunder: 3,
-          },
-        ],
-      },
-    ],
-  },
+export function borecolossusProfile(phase=1){
+  return borecolossus[0].phases[phase-1]
+}
+const m=(move,v,s)=>move==='hex'?{move}:move==='jam'?{move,jam:v}:['lock','mine','blockade'].includes(move)?{move,lane:v}:{move,amount:v,...(s?{sunder:s}:{})}
+const p=(power,guard,actions)=>({
+  power,guard,actions,
+})
+export const borecolossus=[
+{
+  name:'BORE COLOSSUS',
+  hull:55,secondHull:57,
+  phases:[
+    p(10,4,[m('guard',16),m('attack',6,2),m('lock',1)]),
+    p(14,12,[m('blockade',2),m('double',8,2),m('triple',5)]),
+  ],
+},
+{
+  name:'COAL LEVIATHAN',
+  hull:50,secondHull:53,
+  phases:[
+    p(9,4,[m('mine',1),m('hex'),m('triple',5)]),
+    p(13,8,[m('jam',5),m('mine',2),m('double',9,3)]),
+  ],
+},
 ]
+export function borecolossusTotalHull(index=0){
+  const b=borecolossus[index]
+  return b?b.hull+b.secondHull:0
+}

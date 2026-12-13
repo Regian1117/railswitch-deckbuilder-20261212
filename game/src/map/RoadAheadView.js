@@ -1,66 +1,71 @@
 export function road(s,time,route){
-  box(0,40,1024,600,grad(40,600,'#102839','#123743','#081827'),'',0)
-  for(let i=0;i<1024;i+=24)poly([i,40,i,640],'','#21424d',1)
-  for(let i=40;i<640;i+=24)poly([0,i,1024,i],'','#21424d',1)
-  const act=Math.floor((s.mile-1)/10),base=act*10,here=s.mile-base-1
-  label('ACT '+roman[act]+' OF VI  —  '+catalog().acts[act],32,82,29,white,626,'left')
-  label('10 STATIONS   /   MILE '+s.mile+' OF 60',985,82,16,colors[2],300,'right')
+  box(0,0,1024,640,grad(0,640,'#0d2233','#10303c','#071420'),'',0)
+  for(let i=0;i<1024;i+=32)poly([i,0,i,640],'','#193947',1)
+  for(let i=0;i<640;i+=32)poly([0,i,1024,i],'','#193947',1)
+  const act=Math.floor((s.mile-1)/10),here=s.mile-act*10-1,actStops=viaduct(s.seed).acts[act].stops
+  label('ACT '+roman[act]+' — '+catalog().acts[act],32,30,30,white,610,'left',4)
+  label('MILE '+s.mile+' / '+miles+' · SEED #'+s.seed,992,30,17,colors[2],340,'right')
   roman.forEach((r,i)=>{
-    const x=32+i*157,w=i===5?175:147
-    box(x,115,w,43,i===act?'#47391d':'#0b1d2a',act===i?gold:'#446779')
-    label('ACT '+r+(i<act?'  ✓':i===act?'  HERE':i===5?'  TERMINUS':''),x+w/2,137,15,i===act?gold:i<act?colors[0]:muted,w-12)
+    const x=32+i*161,w=i===5?155:149
+    box(x,54,w,34,i===act?'#47391d':'#0b1d2a',act===i?gold:'#446779',6,2)
+    label('ACT '+r+(i<act?' ✓':i===act?' · HERE':i===5?' · BOSS':''),x+w/2,71,14,i===act?gold:i<act?colors[0]:muted,w-10)
   })
-  const xy=i=>[117+(i>=5?9-i:i)*196,240+Math.floor(i/5)*202]
-  for(let i=1;i<10;i++){
-    const [x,y]=xy(i-1),[a,b]=xy(i),lit=route.stops[i].lit
-    for(const sign of [-1,1]){
-      const j=(x+a)/2+(b-y)*.26*sign,k=(y+b)/2+(a-x)*.31*sign
-      const link=i===here+1?route.links.find(l=>l.lane===sign+1):null
-      poly([x,y,j,k,a,b],'',link?.color||'#385464',link?.active?5:3)
-      disk(j,k,6,'#1d3540','#486875',2)
-    }
-    poly([x,y,a,b],'',ink,13)
-    if(lit)glow((x+a)/2,(y+b)/2,68,'#ffb83855')
-    poly([x,y,a,b],'',lit?gold:'#658493',lit?10:6)
-    if(lit)poly([x,y,a,b],'','#fff4bd',3)
+  const ly=[186,326,466],[x0,x1,x2,x3,x4]=[178,348,538,726,906]
+  ;['LEFT · DEPOT LINE','CENTER · MAINLINE','RIGHT · FORGE LINE'].forEach((t,l)=>{
+    poly([32,ly[l],906,ly[l]],'','#1d4352',1.5)
+    box(24,ly[l]-14,130,28,'#0a1a27e8',colors[l]+'66',5,1)
+    label(t,89,ly[l],11,colors[l],120)
+  })
+  const prev=route.stops[Math.max(0,here-1)],cur=route.stops[here]
+  const nextStop=actStops[Math.min(9,here+1)],afterStop=actStops[Math.min(9,here+2)],bossStop=actStops[9]
+  if(here>0){
+    poly([x0,ly[1],x1,ly[1]],'',ink,12);poly([x0,ly[1],x1,ly[1]],'',gold,6)
+    node(x0,ly[1],prev.kind,prev.mile+' '+prev.kind,gold,26,false)
   }
-  for(let i=0;i<10;i++){
-    const [x,y]=xy(i)
-    const {mile:m,current,locked:lock,kind,cut:bypass}=route.stops[i]
-    const col=lock?colors[0]:i<=here||kind==='BOSS'?gold:muted
-    if(current||lock)glow(x,y,89,current?'#ffb64266':'#4ce5a255')
-    const hex=['ELITE','FORGE','BOSS'].includes(kind)
-    if(hex)poly([x-39,y,x-20,y-34,x+20,y-34,x+39,y,x+20,y+34,x-20,y+34],ink,col,4)
-    else disk(x,y,35,ink,col,4)
-    disk(x,y,28,current?'#70491e':lock?'#125345':'#192f40',col,1)
-    if(!current)glyph(kind,x,y,1.04,kind==='ELITE'?'#ff927a':kind==='SHRINE'?gold:lock?colors[0]:kind==='BOSS'?gold:white)
-    label(m+'  '+kind,x,y+51,15,col,150,'center',5)
-    if(current){
-      train(x,y+16,.35+Math.sin(time/290)*.016)
-      label('YOU ARE HERE',x,y-54,14,gold,150,'center',4)
-    }
-    if(lock&&bypass){
-      const bx=512,by=346
-      box(bx-241,by-23,242,46,'#0d3a33',colors[0],9,2)
-      label('LOCKED → '+kind,bx-120,by+1,19,colors[0],221)
-      const cut=bypass.kind
-      box(bx+16,by-23,219,46,'#351e2c',red,9,2)
-      glyph(cut,bx+46,by,.77,muted)
-      for(const d of [-1,1])poly([bx+46-d*15,by-14,bx+46+d*15,by+14],'',red,4)
-      label(cut+' CUT',bx+147,by+1,17,red,143)
-      if(i===5){
-        poly([x,by-36,x,by+39],'',colors[0],10)
-        poly([x-19,by+18,x+19,by+18,x,by+44],colors[0])
+  if(here<8){
+    for(const l of [0,1,2]){
+      const y2=ly[l],k2=nextStop.forks.find(f=>f.lane===l)?.kind||'BATTLE'
+      const k3=afterStop.forks.find(f=>f.lane===l)?.kind||'BATTLE'
+      const isSet=s.locked===l,isCut=s.locked!==null&&l===2-s.locked
+      const railCol=isSet?colors[0]:isCut?'#ff5b4a':'#3b6070'
+      if(isSet)glow((x1+x2)/2,(ly[1]+y2)/2,84,'#54efad44')
+      poly([x1,ly[1],x2,y2],'',ink,isSet?13:8);poly([x1,ly[1],x2,y2],'',railCol,isSet?8:isCut?3:4)
+      if(isSet){
+        poly([x1,ly[1],x2,y2],'','#e0fff2',2.5)
+        const ax=x2-52,ay=ly[1]+(y2-ly[1])*((ax-x1)/(x2-x1))
+        poly([ax-12,ay-10,x2-38,y2-10,ax-2,ay+12],colors[0],ink,2)
       }
+      poly([x2,y2,x3,y2],'',isSet?colors[0]+'88':'#2c4b5a',isSet?4:2.5)
+      poly([x3,y2,x4,ly[1]],'','#355868',3)
+      node(x2,y2,k2,nextStop.mile+' '+k2,isSet?colors[0]:isCut?'#ff5b4a':'#698899',isSet?36:30,isSet)
+      if(isCut){
+        for(const d of [-1,1])poly([x2-d*22,y2-22,x2+d*22,y2+22],'',red,5)
+        box(x2-78,y2-64,156,28,'#3a1420f2',red,6,2);label('CUT: '+k2,x2,y2-50,15,red,142)
+      }
+      if(isSet){
+        box(x2-92,y2+46,184,32,'#0c3a32f5',colors[0],7,2.2);label('ROUTED → '+k2,x2,y2+62,16,colors[0],170)
+      }
+      node(x3,y2,k3,afterStop.mile+' '+k3,'#658493',23,false)
     }
-  }
-  box(32,548,960,68,ink,gold,8)
-  disk(80,582,29,'#493218',gold,3)
-  glyph('BOSS',80,582,1.1,gold)
-  label('ACT VI BOSS   /   TERMINUS',128,582,20,gold,310,'left')
-  label('MILE 60   ·   FINAL STOP',590,582,15,muted)
-  button(787,562,185,40,'RETURN [M]','map')
+  }else poly([x1,ly[1],x4,ly[1]],'',colors[0],8)
+  glow(x1,ly[1],80,'#ffb64255');node(x1,ly[1],cur.kind,cur.mile+' '+cur.kind,gold,38,true)
+  train(x1,ly[1]+14,.42+Math.sin(time/290)*.015)
+  box(x1-66,ly[1]-68,132,24,'#382611f2',gold,6,2);label('YOU ARE HERE',x1,ly[1]-56,13,gold,120)
+  glow(x4,ly[1],78,'#ffbf4844');node(x4,ly[1],'BOSS','MILE '+bossStop.mile,gold,44,true)
+  box(x4-66,ly[1]-72,132,26,'#3a2712f2',gold,6,2);label('ACT '+roman[act]+' BOSS',x4,ly[1]-59,14,gold,120)
+  box(32,554,960,64,ink,gold,8,2);disk(76,586,25,'#493218',gold,3);glyph('BOSS',76,586,.95,gold)
+  label('ACT VI BOSS · TERMINUS (MILE 60)',116,576,18,gold,400,'left')
+  label('1ST SIDE CARD SETS NEXT STATION · OPPOSITE BRANCH CUT',116,600,13,muted,580,'left')
+  button(792,566,182,40,'RETURN [M]','map',0,gold,true)
+}
+function node(x,y,kind,caption,col,r,lit){
+  if(['ELITE','FORGE','BOSS'].includes(kind))poly([x-r,y,x-r*.5,y-r*.86,x+r*.5,y-r*.86,x+r,y,x+r*.5,y+r*.86,x-r*.5,y+r*.86],ink,col,3.5)
+  else disk(x,y,r,ink,col,3.5)
+  disk(x,y,r*.78,lit?'#15493f':'#142a3a',col,1.2)
+  glyph(kind,x,y,r/34,kind==='ELITE'?'#ff927a':lit?col:white)
+  label(caption,x,y+r+14,13,lit?col:white,140,'center',4)
 }
 import {box,label,grad,poly,glow,disk,button,white,gold,ink,muted,colors,glyph,red} from '../ui/Ink.js'
 import {train} from '../ui/Machines.js'
-import {numerals as roman,catalog} from '../depth/RunVariance.js'
+import {numerals as roman,catalog,miles} from '../depth/RunVariance.js'
+import {viaduct} from './viaduct-branching-route-map.js'

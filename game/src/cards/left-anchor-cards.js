@@ -1,71 +1,26 @@
-export const anchor = [
-  {
-    name: 'BRAKE LOCK',
-    lane: 0, cost: 2,
-    type: 'BLOCK', value: 16,
-    trait: 'Stun',
-    tracks: [
-      { retainBlock: 6 },
-      { shatter: 7 },
-      { draw: 1 },
-    ],
-  },
-  {
-    name: 'MOORING PIN',
-    retainUntilPlayed: true,
-    lane: 0, cost: 1,
-    type: 'DMG', value: 7,
-    trait: 'Weak',
-    tracks: [
-      { depot: 7 },
-      { proc: 'Weak' },
-      { scry: 3 },
-    ],
-  },
-  {
-    name: 'FREIGHT STOP',
-    lane: 0, cost: 1,
-    type: 'BLOCK', value: 9,
-    trait: 'Repair 2',
-    tracks: [
-      { depot: 5 },
-      { strike: 4 },
-      { draw: 1 },
-    ],
-  },
-  {
-    name: 'SLEEPER BOLT',
-    lane: 0, cost: 0,
-    type: 'BLOCK', value: 3,
-    trait: '',
-    tracks: [
-      { retainBlock: 2 },
-      { strike: 1 },
-      { coins: 1 },
-    ],
-  },
-  {
-    name: 'YARD CLAMP',
-    fortified: 5,
-    lane: 0, cost: 2,
-    type: 'DMG', value: 15,
-    trait: 'Stun',
-    tracks: [
-      { armor: 6 },
-      { shatter: 6 },
-      { discount: 1 },
-    ],
-  },
-  {
-    name: 'TERMINAL STAY',
-    exhaustDraw: 2,
-    lane: 0, cost: 1,
-    type: 'BLOCK', value: 11,
-    trait: 'Exhaust',
-    tracks: [
-      { depot: 10 },
-      { proc: 'Vulnerable' },
-      { shunt: 1 },
-    ],
-  },
+export function leftAnchorCards(maxCost=9){
+  return anchor.filter(c=>c.cost<=maxCost)
+}
+const c=(name,cost,type,value,trait,tracks,extra)=>({name,lane:0,cost,type,value,trait,tracks,...extra})
+export const anchor=[
+c('BRAKE LOCK',2,'BLOCK',16,'Stun',
+  [{retainBlock:6},
+  {shatter:7},
+  {draw:1}]),
+c('MOORING PIN',1,'DMG',7,'Weak',
+  [{depot:7},
+  {proc:'Weak'},
+  {scry:3}],{retainUntilPlayed:true}),
+c('FREIGHT STOP',1,'BLOCK',9,'Repair 2',
+  [{depot:5},
+  {strike:4},{draw:1}]),
+c('SLEEPER BOLT',0,'BLOCK',3,'',
+  [{retainBlock:2},
+  {strike:1},{coins:1}]),
+c('YARD CLAMP',2,'DMG',15,'Stun',
+  [{armor:6},
+  {shatter:6},{discount:1}],{fortified:5}),
+c('TERMINAL STAY',1,'BLOCK',11,'Exhaust',
+  [{depot:10},
+  {proc:'Vulnerable'},{shunt:1}],{exhaustDraw:2}),
 ]

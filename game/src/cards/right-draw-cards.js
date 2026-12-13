@@ -1,71 +1,26 @@
-export const draw = [
-  {
-    name: 'MANIFEST',
-    lane: 2, cost: 1,
-    type: 'DRAW', value: 3,
-    trait: '',
-    tracks: [
-      { armor: 4 },
-      { strike: 6 },
-      { coins: 4 },
-    ],
-  },
-  {
-    name: 'MAIL HOOK',
-    pierce: 2,
-    lane: 2, cost: 1,
-    type: 'DMG', value: 7,
-    trait: 'Draw 2',
-    tracks: [
-      { barrier: 2 },
-      { strike: 4 },
-      { scry: 3 },
-    ],
-  },
-  {
-    name: 'SCOUT GLASS',
-    exhaustDraw: 1,
-    lane: 2, cost: 0,
-    type: 'DRAW', value: 1,
-    trait: 'Exhaust',
-    tracks: [
-      { retainBlock: 3 },
-      { proc: 'Weak' },
-      { draw: 2 },
-    ],
-  },
-  {
-    name: 'TICKET ROLL',
-    lane: 2, cost: 2,
-    type: 'DRAW', value: 4,
-    trait: '+1 Energy',
-    tracks: [
-      { armor: 8 },
-      { shatter: 8 },
-      { discount: 1 },
-    ],
-  },
-  {
-    name: 'FLURRY',
-    lane: 2, cost: 2,
-    type: 'DMG', value: 16,
-    trait: 'Draw 2',
-    tracks: [
-      { reflect: 5 },
-      { strike: 6 },
-      { coins: 7 },
-    ],
-  },
-  {
-    name: 'LOOKOUT',
-    retain: true,
-    lane: 2, cost: 1,
-    type: 'BLOCK', value: 9,
-    trait: 'Draw 1',
-    tracks: [
-      { armor: 4 },
-      { proc: 'Vulnerable' },
-      { scry: 2 },
-    ],
-  },
+export function rightDrawCards(maxCost=9){
+  return draw.filter(c=>c.cost<=maxCost)
+}
+const c=(name,cost,type,value,trait,tracks,extra)=>({name,lane:2,cost,type,value,trait,tracks,...extra})
+export const draw=[
+c('MANIFEST',1,'DRAW',3,'',
+  [{armor:4},
+  {strike:6},
+  {coins:4}]),
+c('MAIL HOOK',1,'DMG',7,'Draw 2',
+  [{barrier:2},
+  {strike:4},
+  {scry:3}],{pierce:2}),
+c('SCOUT GLASS',0,'DRAW',1,'Exhaust',
+  [{retainBlock:3},
+  {proc:'Weak'},{draw:2}],{exhaustDraw:1}),
+c('TICKET ROLL',2,'DRAW',4,'+1 Energy',
+  [{armor:8},
+  {shatter:8},{discount:1}]),
+c('FLURRY',2,'DMG',16,'Draw 2',
+  [{reflect:5},
+  {strike:6},{coins:7}]),
+c('LOOKOUT',1,'BLOCK',9,'Draw 1',
+  [{armor:4},
+  {proc:'Vulnerable'},{scry:2}],{retain:true}),
 ]
