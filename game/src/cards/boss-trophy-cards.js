@@ -1,0 +1,85 @@
+export const trophy = [
+  {
+    name: 'KINGPIN',
+    fortified: 10,
+    lane: 0, cost: 2,
+    type: 'DMG', value: 24,
+    trait: 'Pierce',
+    tracks: [
+      { reflect: 8 },
+      { strike: 10 },
+      { forge: 9 },
+    ],
+  },
+  {
+    name: 'MARSHAL STAR',
+    lane: 1, cost: 1,
+    type: 'DRAW', value: 3,
+    trait: '+1 Energy',
+    tracks: [
+      { depot: 9 },
+      { proc: 'Vulnerable' },
+      { velocity: 4 },
+    ],
+  },
+  {
+    name: 'WARDEN SEAL',
+    lane: 2, cost: 2,
+    type: 'BLOCK', value: 24,
+    trait: 'Weak',
+    tracks: [
+      { retainBlock: 14 },
+      { shatter: 14 },
+      { draw: 2 },
+    ],
+  },
+  {
+    name: 'BORE FANG',
+    lane: 0, cost: 1,
+    type: 'DMG', value: 16,
+    trait: 'Derailed',
+    tracks: [
+      { armor: 8 },
+      { proc: 'Burn' },
+      { discount: 1 },
+    ],
+  },
+  {
+    name: 'FROST CROWN',
+    retainUntilPlayed: true,
+    lane: 1, cost: 2,
+    type: 'BLOCK', value: 18,
+    trait: 'Repair 2',
+    tracks: [
+      { reflect: 16 },
+      { proc: 'Weak' },
+      { shunt: 1 },
+    ],
+  },
+  {
+    name: 'ROYAL DECREE',
+    pierce: 10,
+    retain: true,
+    lane: 2, cost: 3,
+    type: 'DMG', value: 30,
+    trait: 'Overdrive',
+    ignite: true,
+    tracks: [
+      { barrier: 12 },
+      { surge: 24 },
+      { draw: 3 },
+    ],
+  },
+  {
+    name: 'LAST TOLL',
+    exhaustDraw: 2,
+    lane: 0, cost: 0,
+    type: 'DMG', value: 8,
+    trait: 'Exhaust',
+    tracks: [
+      { depot: 10 },
+      { strike: 9 },
+      { coins: 15 },
+    ],
+  },
+]
